@@ -1,0 +1,355 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  :root {
+    /* Minimal dark black theme */
+    --primary: #FFFFFF; /* White */
+    --primary-rgb: 255, 255, 255;
+    --primary-foreground: #000000;
+
+    --secondary: #111111; /* Very dark gray */
+    --secondary-rgb: 17, 17, 17;
+    --secondary-foreground: #FFFFFF;
+
+    --accent: #333333; /* Dark gray accent */
+    --accent-rgb: 51, 51, 51;
+    --accent-foreground: #FFFFFF;
+
+    --destructive: #FF0000; /* Simple red */
+    --destructive-rgb: 255, 0, 0;
+    --destructive-foreground: #FFFFFF;
+
+    --background: #000000; /* Pure black */
+    --background-rgb: 0, 0, 0;
+    --foreground: #FFFFFF; /* Pure white text */
+    --foreground-rgb: 255, 255, 255;
+    
+    --card: #111111;
+    --card-foreground: #FFFFFF;
+
+    --popover: #111111;
+    --popover-foreground: #FFFFFF;
+
+    --muted: #111111;
+    --muted-foreground: #888888;
+
+    --border: #333333;
+    --input: #111111;
+    --ring: #FFFFFF;
+    
+    --radius: 0px;
+    
+    /* Score colors */
+    --score-excellent: #00FF00; /* Simple green */
+    --score-good: #FFFF00; /* Simple yellow */
+    --score-poor: #FF0000; /* Simple red */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: system-ui, sans-serif;
+  }
+}
+
+/* Professional button styles with enhanced hover effects */
+.professional-button {
+  @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-all duration-300 ease-in-out;
+  @apply bg-primary text-primary-foreground border border-primary;
+  @apply hover:bg-secondary hover:border-secondary;
+  @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background;
+  @apply disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed;
+  @apply transform hover:scale-105 active:scale-95;
+  @apply shadow-sm hover:shadow-lg;
+}
+
+.professional-button-outline {
+  @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-all duration-300 ease-in-out;
+  @apply bg-transparent text-foreground border-2 border-border;
+  @apply hover:bg-primary hover:text-primary-foreground hover:border-primary;
+  @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background;
+  @apply disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed;
+  @apply transform hover:scale-105 active:scale-95;
+  @apply shadow-sm hover:shadow-lg;
+}
+
+.professional-button-destructive {
+  @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-all duration-300 ease-in-out;
+  @apply bg-destructive text-destructive-foreground border border-destructive;
+  @apply hover:bg-destructive/90 hover:border-destructive/90;
+  @apply focus:outline-none focus:ring-2 focus:ring-destructive/50 focus:ring-offset-2 focus:ring-offset-background;
+  @apply disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed;
+  @apply transform hover:scale-105 active:scale-95;
+  @apply shadow-sm hover:shadow-lg;
+}
+
+.professional-button-ghost {
+  @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-all duration-300 ease-in-out;
+  @apply bg-transparent text-foreground border border-transparent;
+  @apply hover:bg-secondary hover:border-secondary;
+  @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background;
+  @apply disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed;
+  @apply transform hover:scale-105 active:scale-95;
+}
+
+/* Input styles */
+.professional-input {
+  @apply flex h-10 w-full border border-border bg-input px-3 py-2 text-sm text-foreground;
+  @apply placeholder:text-muted-foreground;
+  @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary;
+  @apply disabled:cursor-not-allowed disabled:opacity-50;
+  @apply transition-all duration-200 ease-in-out;
+}
+
+/* Card styles */
+.professional-card {
+  @apply border bg-card text-card-foreground shadow-sm;
+  @apply transition-all duration-200 ease-in-out hover:shadow-md;
+}
+
+/* Score display styles */
+.score-meter {
+  @apply relative inline-flex items-center justify-center w-32 h-32;
+  @apply border-4 border-border;
+  @apply transition-all duration-300 ease-in-out;
+}
+
+.score-meter-text {
+  @apply text-3xl font-bold;
+}
+
+.score-excellent {
+  color: var(--score-excellent);
+  border-color: var(--score-excellent);
+  @apply shadow-lg;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+.score-good {
+  color: var(--score-good);
+  border-color: var(--score-good);
+  @apply shadow-lg;
+  box-shadow: 0 0 20px rgba(255, 255, 0, 0.3);
+}
+
+.score-poor {
+  color: var(--score-poor);
+  border-color: var(--score-poor);
+  @apply shadow-lg;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+/* Enhanced animations */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Professional transitions */
+.transition-professional {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced card hover effects */
+.professional-card-hover {
+  @apply transition-all duration-300 ease-in-out;
+  @apply hover:shadow-xl hover:scale-[1.02];
+  @apply hover:border-primary/50;
+}
+
+/* Better focus states */
+.focus-professional {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .mobile-stack {
+    @apply flex-col;
+  }
+  
+  .mobile-full {
+    @apply w-full;
+  }
+
+  .professional-button {
+    @apply px-4 py-2 text-xs;
+  }
+
+  .professional-button-outline {
+    @apply px-4 py-2 text-xs;
+  }
+}
+
+/* Accessibility improvements */
+.focus-visible {
+  @apply outline-none ring-2 ring-primary/50 ring-offset-2 ring-offset-background;
+}
+
+/* Professional navigation */
+.nav-button {
+  @apply flex items-center gap-2 px-4 py-3 text-sm font-medium transition-all duration-200;
+  @apply text-muted-foreground hover:text-foreground hover:bg-secondary;
+  @apply border-l-2 border-transparent hover:border-primary;
+}
+
+.nav-button-active {
+  @apply bg-primary text-primary-foreground border-l-primary;
+}
+
+/* Enhanced shadows */
+.shadow-professional {
+  box-shadow: 0 4px 6px -1px rgba(255, 255, 255, 0.1), 0 2px 4px -1px rgba(255, 255, 255, 0.06);
+}
+
+.shadow-professional-lg {
+  box-shadow: 0 10px 15px -3px rgba(255, 255, 255, 0.1), 0 4px 6px -2px rgba(255, 255, 255, 0.05);
+}
+
+/* Progress bars */
+.progress-bar {
+  @apply w-full bg-secondary h-2 overflow-hidden;
+}
+
+.progress-fill {
+  @apply h-full transition-all duration-1000 ease-out;
+}
+
+/* Section dividers */
+.section-divider {
+  @apply border-t border-border my-6;
+}
+
+/* Text utilities */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Loading states */
+.loading-skeleton {
+  @apply bg-secondary animate-pulse;
+}
+
+.loading-spinner {
+  @apply w-4 h-4 border-2 border-muted-foreground/30 border-t-foreground rounded-full animate-spin;
+}
+
+/* Enhanced form styles */
+.form-group {
+  @apply space-y-2;
+}
+
+.form-label {
+  @apply text-sm font-medium text-muted-foreground;
+}
+
+.form-description {
+  @apply text-xs text-muted-foreground;
+}
+
+.form-error {
+  @apply text-xs text-destructive;
+}
+
+/* Professional badge styles */
+.badge-professional {
+  @apply inline-flex items-center px-3 py-1 text-xs font-medium;
+  @apply bg-secondary text-secondary-foreground border border-border;
+  @apply transition-all duration-200 ease-in-out;
+}
+
+.badge-primary {
+  @apply bg-primary text-primary-foreground border-primary;
+}
+
+.badge-destructive {
+  @apply bg-destructive text-destructive-foreground border-destructive;
+}
+
+/* Enhanced table styles */
+.table-professional {
+  @apply w-full border-collapse border-spacing-0;
+}
+
+.table-header {
+  @apply bg-secondary text-secondary-foreground border-b border-border;
+}
+
+.table-cell {
+  @apply p-4 border-b border-border text-sm;
+}
+
+.table-row {
+  @apply transition-all duration-200 ease-in-out hover:bg-secondary/50;
+}
